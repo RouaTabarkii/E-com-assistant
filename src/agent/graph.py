@@ -9,13 +9,7 @@ from src.agent.nodes import (
     node_synthesize,
     node_guardrails,
 )
-from src.agent.nodes.sql_execute import MAX_SQL_ATTEMPTS
-
-
-def should_retry_sql(state: AgentState) -> str:
-    if state.get("sql_error") and state.get("sql_attempts", 0) < MAX_SQL_ATTEMPTS:
-        return "retry"
-    return "done"
+from src.agent.routing import after_sql
 
 
 def route_question(state: AgentState) -> str:
@@ -50,10 +44,11 @@ def build_graph() -> StateGraph:
     graph.add_edge("sql_generate", "sql_execute")
     graph.add_conditional_edges(
         "sql_execute",
-        should_retry_sql,
+        after_sql,
         {
-            "retry": "sql_generate",
-            "done":  "synthesize",
+            "retry":      "sql_generate",
+            "retrieve":   "retrieve",    # question hybride : on lit aussi les politiques
+            "synthesize": "synthesize",
         }
     )
 

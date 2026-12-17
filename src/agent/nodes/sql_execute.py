@@ -1,7 +1,7 @@
 from src.agent.state import AgentState
+from src.agent.routing import MAX_SQL_ATTEMPTS
 from src.mcp_server.run_sql import run_sql
 
-MAX_SQL_ATTEMPTS = 3
 
 
 def node_sql_execute(state: AgentState) -> AgentState:
