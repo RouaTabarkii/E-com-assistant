@@ -14,9 +14,8 @@ from pathlib import Path
 from qdrant_client import QdrantClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ingestion"))
-from embeddings import DEFAULT_MODEL, embed_queries, load_model  # noqa: E402
+from embeddings import DEFAULT_MODEL, embed_queries, load_model  
 
-# (question, [doc_id acceptables], clause de référence)
 QUESTIONS = [
     ("Combien de jours ai-je pour me rétracter après réception du produit ?", ["POL-RET-001"], "2.1"),
     ("Who pays the return shipping when I withdraw within 7 days?", ["POL-RET-001"], "3.3"),

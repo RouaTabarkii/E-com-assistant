@@ -7,12 +7,11 @@ from src.agent.prompts import ROUTER_PROMPT
 def node_route(state: AgentState) -> AgentState:
     """Classify question into sql / docs / both / out_of_scope."""
     
-    # Build context from history if available
     history_context = ""
     messages = state.get("messages", [])
     if messages:
         history_lines = []
-        for msg in messages[-4:]:  # last 2 exchanges
+        for msg in messages[-4:]:  
             role = "User" if msg.type == "human" else "Assistant"
             history_lines.append(f"{role}: {msg.content[:200]}")
         history_context = "\n\nConversation history:\n" + "\n".join(history_lines)

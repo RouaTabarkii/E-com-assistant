@@ -73,7 +73,6 @@ def main() -> int:
                 if str(m.get(field)) != ref[field]:
                     errors.append(f"{where} : {field} « {m.get(field)} » ≠ index « {ref[field]} »")
 
-    # Documents de l'index qui n'ont produit aucun passage
     for doc_id in reference:
         if not any(c["metadata"].get("doc_id") == doc_id for c in chunks):
             errors.append(f"{doc_id} : présent dans corpus_index.csv mais aucun passage indexé")
@@ -86,7 +85,7 @@ def main() -> int:
         print(f"[WARN] {w}")
     for e in errors:
         print(f"[ERREUR] {e}")
-    print("\n✅ Métadonnées valides" if not errors else f"\n❌ {len(errors)} erreur(s)")
+    print("\n Métadonnées valides" if not errors else f"\n {len(errors)} erreur(s)")
     return 1 if errors else 0
 
 

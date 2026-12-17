@@ -13,7 +13,6 @@ def node_sql_generate(state: AgentState) -> AgentState:
             f"{state['sql_error']}\nPlease fix the query."
         )
 
-    # Add history context for follow-up questions
     history_context = ""
     messages = state.get("messages", [])
     if messages:

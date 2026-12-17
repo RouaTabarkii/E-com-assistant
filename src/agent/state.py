@@ -5,25 +5,19 @@ from langgraph.graph.message import add_messages
 
 
 class AgentState(TypedDict):
-    # Input
     question: str
 
-    # Routing
-    route: str                  # "sql" | "docs" | "both" | "out_of_scope"
+    route: str                  
 
-    # SQL path
-    schema_context: str         # output of explain_schema (formatted)
-    sql_query: str              # generated SQL
-    sql_result: dict            # output of run_sql
-    sql_attempts: int           # retry counter (max 3)
-    sql_error: str              # last SQL error message if any
+    schema_context: str         
+    sql_query: str              
+    sql_result: dict         
+    sql_attempts: int         
+    sql_error: str              
 
-    # RAG path
-    retrieved_chunks: list[dict]  # output of search_policies
+    retrieved_chunks: list[dict]  
 
-    # Final output
     final_answer: str
-    sources_used: list[str]     # "sql" | "docs"
+    sources_used: list[str]     
 
-    # Conversation history
     messages: Annotated[list, add_messages]

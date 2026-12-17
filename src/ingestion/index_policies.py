@@ -17,10 +17,10 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from embeddings import DEFAULT_MODEL, build_embedding_text, embed_documents, load_model  # noqa: E402
+from embeddings import DEFAULT_MODEL, build_embedding_text, embed_documents, load_model  
 
 CHUNKS_PATH = Path(__file__).resolve().parents[2] / "data" / "processed" / "chunks.json"
-UUID_NS = uuid.UUID("6f1c0d1e-0000-4000-8000-00000000e7c0")  # ids stables => ré-indexation idempotente
+UUID_NS = uuid.UUID("6f1c0d1e-0000-4000-8000-00000000e7c0")  
 
 
 def load_chunks(path: Path) -> list[dict]:
@@ -31,7 +31,7 @@ def load_chunks(path: Path) -> list[dict]:
 def build_payload(chunk: dict, index: int) -> dict:
     m = chunk["metadata"]
     return {
-        "text": chunk["text"],  # texte original, utilisé pour les citations
+        "text": chunk["text"],  
         "chunk_id": m.get("chunk_id") or f"{m.get('doc_id', '')}#{index}",
         "citation": m.get("citation", ""),
         "section_number": m.get("section_number", ""),
@@ -78,7 +78,7 @@ def index_policies(model_name: str, collection: str, host: str, port: int,
             payload=payload,
         ))
     client.upsert(collection_name=collection, points=points)
-    print(f"✅ {len(points)} chunks indexés dans '{collection}' (modèle {model_name}, dim {dim})")
+    print(f" {len(points)} chunks indexés dans '{collection}' (modèle {model_name}, dim {dim})")
     return client
 
 

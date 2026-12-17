@@ -14,9 +14,6 @@ from sqlalchemy import create_engine, inspect
 
 load_dotenv()
 
-# --------------------------------------------------------------------------- #
-# Connaissance métier (statique) : la base ne contient pas ces descriptions.
-# --------------------------------------------------------------------------- #
 TABLE_DESCRIPTIONS = {
     "customers": "Clients. Un customer_id est lié à UNE commande ; customer_unique_id identifie la personne réelle.",
     "orders": "Commandes (une ligne par commande) avec statut et horodatages du cycle de vie.",
@@ -51,8 +48,6 @@ COLUMN_DESCRIPTIONS = {
     "customers": {"customer_unique_id": "Identifiant stable d'une personne (un client peut avoir plusieurs customer_id)"},
 }
 
-# Relations « logiques » utiles aux jointures, même si absentes de schema.sql
-# (ex. geolocation n'a ni PK ni FK, product_category_name n'est pas déclarée en FK).
 LOGICAL_RELATIONS = [
     ("products", ["product_category_name"], "product_category_translation", ["product_category_name"]),
     ("customers", ["customer_zip_code_prefix"], "geolocation", ["geolocation_zip_code_prefix"]),

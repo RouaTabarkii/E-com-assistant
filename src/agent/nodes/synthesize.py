@@ -26,7 +26,6 @@ def node_synthesize(state: AgentState) -> AgentState:
     sql_context = ""
     docs_context = ""
 
-    # SQL section
     if state.get("sql_result") and not state.get("sql_error"):
         r = state["sql_result"]
         rows_preview = "\n".join(str(row) for row in r["rows"][:10])
@@ -46,11 +45,9 @@ def node_synthesize(state: AgentState) -> AgentState:
         docs_context = f"EXTRAITS POLITIQUES:\n{_format_passages(passages)}"
         sources_used.append("docs")
 
-    # Abstention if nothing available
     if not sql_context and not docs_context:
         return {**state, "final_answer": NO_ANSWER, "sources_used": []}
 
-    # Build human message
     human_content = f"Question : {state['question']}"
     if sql_context:
         human_content += f"\n\n{sql_context}"

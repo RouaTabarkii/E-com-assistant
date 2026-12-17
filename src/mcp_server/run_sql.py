@@ -8,7 +8,6 @@ from datetime import datetime
 
 load_dotenv()
 
-# --- Logging setup ---
 logging.basicConfig(
     filename="logs/sql_queries.log",
     level=logging.INFO,
@@ -16,13 +15,11 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# --- DB Connection (read-only user) ---
 DB_URL = (
     f"postgresql+psycopg2://{os.getenv('POSTGRES_USER')}:{os.getenv('POSTGRES_PASSWORD')}"
     f"@{os.getenv('POSTGRES_HOST')}:{os.getenv('POSTGRES_PORT')}/{os.getenv('POSTGRES_DB')}"
 )
 
-# --- Security: forbidden keywords ---
 FORBIDDEN = {
     "INSERT", "UPDATE", "DELETE", "DROP", "ALTER",
     "CREATE", "TRUNCATE", "ATTACH", "PRAGMA",
@@ -37,18 +34,15 @@ def validate_query(query: str) -> tuple[bool, str]:
     """Check query is safe before execution."""
     q = query.strip().upper()
 
-    # Must start with SELECT or WITH
     if not (q.startswith("SELECT") or q.startswith("WITH")):
         return False, "Only SELECT or WITH queries are allowed."
 
-    # Check for forbidden keywords
     import re
     tokens = set(re.findall(r'\b\w+\b', q))
     found = tokens & FORBIDDEN
     if found:
         return False, f"Forbidden keyword(s) detected: {', '.join(found)}"
 
-    # Reject multiple statements
     if ";" in query.rstrip(";"):
         return False, "Multiple statements are not allowed."
 
@@ -66,22 +60,19 @@ def run_sql(query: str, limit: int = MAX_ROWS) -> dict:
     Returns:
         dict with columns, rows, row_count, duration_ms, or error
     """
-    # Validate
     is_valid, error_msg = validate_query(query)
     if not is_valid:
         logger.warning(f"REJECTED | {query} | Reason: {error_msg}")
         return {"error": error_msg}
 
-    # Inject LIMIT if not present
     q = query.strip().rstrip(";")
     if "LIMIT" not in q.upper():
         q = f"{q} LIMIT {limit}"
 
-    # Execute
     try:
         engine = create_engine(
             DB_URL,
-            connect_args={"options": "-c statement_timeout=10000"}  # 10s timeout
+            connect_args={"options": "-c statement_timeout=10000"}  
         )
 
         start = datetime.now()
@@ -113,6 +104,5 @@ def run_sql(query: str, limit: int = MAX_ROWS) -> dict:
 
 
 if __name__ == "__main__":
-    # Quick test
     result = run_sql("SELECT COUNT(*) FROM orders")
     print(result)

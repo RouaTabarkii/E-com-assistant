@@ -58,7 +58,7 @@ def load_csv_to_postgres():
             count = conn.execute(text(f"SELECT COUNT(*) FROM {table_name}")).scalar()
             print(f"[OK] '{table_name}' — {count} rows loaded")
 
-    print("\n✅ All tables loaded successfully.")
+    print("\n All tables loaded successfully.")
 
 
 if __name__ == "__main__":
